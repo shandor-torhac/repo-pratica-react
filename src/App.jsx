@@ -4,7 +4,7 @@ import { Oferta } from "./Oferta.jsx";
 import { useState } from "react";
 
 export default function App() {
-  const [cupom, setCupom] = useState("PRIMEIRA10OFF");
+  const [cupom, setCupom] = useState("PR1020");
   const [user, setUser] = useState("Visitante");
 
   function resgataCupom() {
@@ -15,7 +15,7 @@ export default function App() {
     <div>
       <h1>Olá, {user}, Bem vindo a Ofertas Online!</h1>
 
-      <h4>Cupom primeira compra é: {cupom}</h4>
+      {cupom && <h4>Cupom primeira compra é: {cupom}</h4>}
 
       <button onClick={resgataCupom}>Resgatar cupom</button>
       <button onClick={() => setUser("Shandor")}>Acessar</button>
@@ -40,7 +40,11 @@ export default function App() {
 
       <hr />
 
-      <strong>Cupom disponivel: {cupom}</strong>
+      {cupom === "PR1020" ? (
+        <strong>Cupom primeira compra: {cupom} </strong>
+      ) : (
+        <strong>Cupom disponível: {cupom} </strong>
+      )}
     </div>
   );
 }

@@ -7,7 +7,7 @@ export function Oferta({ titulo, valor, descricao, cupom }) {
       <h3>Descrição:</h3>
       <p>{descricao}</p>
 
-      <b>Cupom: {cupom}</b>
+      {cupom && <b>Cupom: {cupom}</b>}
     </>
   );
 }
