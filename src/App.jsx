@@ -1,50 +1,65 @@
 // -> JSX < MISTURA DO HTML / XML
 
-import { Oferta } from "./Oferta.jsx";
 import { useState } from "react";
 
 export default function App() {
-  const [cupom, setCupom] = useState("PR1020");
-  const [user, setUser] = useState("Visitante");
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+  const [idade, setIdade] = useState("");
 
-  function resgataCupom() {
-    setCupom("CUPOM RESGATADO!");
+  function cadastrar(event) {
+    event.preventDefault();
+
+    console.log({
+      nome,
+      email,
+      idade,
+    });
   }
 
   return (
     <div>
-      <h1>Olá, {user}, Bem vindo a Ofertas Online!</h1>
+      <h1>Olá, Bem vindo a Ofertas Online!</h1>
 
-      {cupom && <h4>Cupom primeira compra é: {cupom}</h4>}
+      <form onSubmit={cadastrar}>
+        <label>Nome completo:</label>
+        <input
+          value={nome}
+          onChange={(e) => setNome(e.target.value)}
+          type="text"
+          placeholder="Digite nome completo"
+        />{" "}
+        <br></br>
+        <label>Email:</label>
+        <input
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          type="text"
+          placeholder="Digite email..."
+        />{" "}
+        <br></br>
+        <label>Idade:</label>
+        <input
+          value={idade}
+          onChange={(e) => setIdade(e.target.value)}
+          type="text"
+          placeholder="Digite sua idade"
+        />{" "}
+        <br></br>
+        <button type="submit" onClick={cadastrar}>
+          Cadastrar
+        </button>
+      </form>
 
-      <button onClick={resgataCupom}>Resgatar cupom</button>
-      <button onClick={() => setUser("Shandor")}>Acessar</button>
-
+      <br />
       <hr />
 
-      <Oferta
-        titulo="Tenis Nike Air Max - 50% OFF"
-        valor="R$1.500"
-        descricao="Tenis Nike Air Max 90, com conforto e estilo"
-        cupom={cupom}
-      />
-
-      <hr />
-
-      <Oferta
-        titulo="Meia Adidas 5 unid - 10% OFF"
-        valor="R$30"
-        descricao="Meia Adidas 5 unid, com conforto e estilo"
-        cupom={cupom}
-      />
-
-      <hr />
-
-      {cupom === "PR1020" ? (
-        <strong>Cupom primeira compra: {cupom} </strong>
-      ) : (
-        <strong>Cupom disponível: {cupom} </strong>
-      )}
+      <h3>Usuários cadastrados</h3>
+      <b>Nome: {nome}</b>
+      <br />
+      <b>Email: {email}</b>
+      <br />
+      <b>Idade: {idade}</b>
     </div>
   );
 }
