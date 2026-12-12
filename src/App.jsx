@@ -1,65 +1,51 @@
 // -> JSX < MISTURA DO HTML / XML
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-export default function App() {
-  const [nome, setNome] = useState("");
-  const [email, setEmail] = useState("");
-  const [idade, setIdade] = useState("");
+export default function ListaCompras() {
+  const [lista, setLista] = useState([]);
 
-  function cadastrar(event) {
-    event.preventDefault();
+  useEffect(() => {
+    const lista = localStorage.getItem("lista");
 
-    console.log({
-      nome,
-      email,
-      idade,
-    });
+    if (lista) {
+      setLista(JSON.parse(lista));
+    }
+  }, []);
+
+  function adicionarItem(formData) {
+    const item = formData.get("item");
+
+    setLista([...lista, item]);
+    localStorage.setItem("lista", JSON.stringify([...lista, item]));
   }
 
   return (
     <div>
-      <h1>Olá, Bem vindo a Ofertas Online!</h1>
+      <br />
 
-      <form onSubmit={cadastrar}>
-        <label>Nome completo:</label>
+      <form action={adicionarItem}>
+        <label>Novo item:</label>
         <input
-          value={nome}
-          onChange={(e) => setNome(e.target.value)}
           type="text"
-          placeholder="Digite nome completo"
-        />{" "}
-        <br></br>
-        <label>Email:</label>
-        <input
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          type="text"
-          placeholder="Digite email..."
-        />{" "}
-        <br></br>
-        <label>Idade:</label>
-        <input
-          value={idade}
-          onChange={(e) => setIdade(e.target.value)}
-          type="text"
-          placeholder="Digite sua idade"
-        />{" "}
-        <br></br>
-        <button type="submit" onClick={cadastrar}>
-          Cadastrar
-        </button>
+          name="item"
+          placeholder="Digite o item da lista..."
+        />
+
+        <button type="submit">Adicionar</button>
       </form>
 
       <br />
+      <br />
       <hr />
 
-      <h3>Usuários cadastrados</h3>
-      <b>Nome: {nome}</b>
-      <br />
-      <b>Email: {email}</b>
-      <br />
-      <b>Idade: {idade}</b>
+      <h4>Itens</h4>
+
+      <ul>
+        {lista.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
     </div>
   );
 }
