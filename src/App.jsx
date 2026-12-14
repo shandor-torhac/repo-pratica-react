@@ -1,51 +1,45 @@
 // -> JSX < MISTURA DO HTML / XML
 
 import { useEffect, useState } from "react";
+import "./style.css";
 
-export default function ListaCompras() {
-  const [lista, setLista] = useState([]);
+export default function App() {
+  const [nutri, setNutri] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const lista = localStorage.getItem("lista");
+    function loadApi() {
+      let url = "https://sujeitoprogramador.com/rn-api/?api=posts";
 
-    if (lista) {
-      setLista(JSON.parse(lista));
+      fetch(url)
+        .then((result) => result.json())
+        .then((data) => {
+          setNutri(data);
+          setLoading(false);
+        })
+        .catch((event) => console.log(event));
     }
+
+    loadApi();
   }, []);
 
-  function adicionarItem(formData) {
-    const item = formData.get("item");
-
-    setLista([...lista, item]);
-    localStorage.setItem("lista", JSON.stringify([...lista, item]));
-  }
-
   return (
-    <div>
-      <br />
+    <div className="container">
+      <header>
+        <strong>React Nutri</strong>
+      </header>
 
-      <form action={adicionarItem}>
-        <label>Novo item:</label>
-        <input
-          type="text"
-          name="item"
-          placeholder="Digite o item da lista..."
-        />
+      {loading && <p>Carregando dados...</p>}
 
-        <button type="submit">Adicionar</button>
-      </form>
+      {!loading &&
+        nutri.map((item, index) => (
+          <article key={index} className="post">
+            <strong>{item.titulo}</strong>
 
-      <br />
-      <br />
-      <hr />
-
-      <h4>Itens</h4>
-
-      <ul>
-        {lista.map((item, index) => (
-          <li key={index}>{item}</li>
+            <img src={item.capa} alt={item.titulo} className="capa" />
+            <p>{item.subtitulo}</p>
+          </article>
         ))}
-      </ul>
     </div>
   );
 }
