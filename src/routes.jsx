@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import { Home } from "./pages/home";
 import { Contatos } from "./pages/contatos";
 import { Sobre } from "./pages/sobre";
+import { NotFound } from "./pages/not-found";
 
 export function RoutesApp() {
   return (
@@ -10,6 +11,7 @@ export function RoutesApp() {
         <Route path="/" element={<Home />} />
         <Route path="/contatos" element={<Contatos />} />
         <Route path="/sobre" element={<Sobre />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );
